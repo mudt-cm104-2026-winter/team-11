@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyPython</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
 </head>
 
-<body data-pyodide="{{ pyodide_url }}" data-py="{{ url_for('static', filename='pypython.py') }}">
+<body data-pyodide="{{ pyodide_url }}" data-py="{{ url_for('static', path='pypython.py') }}">
   <main>
     <h1>PyPython</h1>
     <p class="intro">PyPython is a simple web-based Snake game, powered by a Python backend and featuring a snake
@@ -43,7 +43,7 @@
     </dialog>
 
     <script src="{{ pyodide_url }}pyodide.js"></script>
-    <script src="{{ url_for('static', filename='pyp.js') }}"></script>
+    <script src="{{ url_for('static', path='pyp.js') }}"></script>
   </main>
 </body>
 
