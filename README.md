@@ -10,6 +10,54 @@ It is for anyone who wants a quick game with a high score list.
 
 ## How to run it
 
+### With Docker
+
+You need Docker installed and running on your computer.
+
+Run the application using our Docker Hub image:
+
+```bash
+docker run -d --name pypython -p 8080:8000 ndruscilla/team-11:v1
+```
+
+Then open http://localhost:8080 in your browser.
+
+Alternatively, you can build and run the image locally from the repository:
+
+```bash
+docker build -t pypython:dev .
+docker run -d --name pypython -p 8080:8000 pypython:dev
+```
+
+Use only one of these two methods at a time.
+
+To check whether the container is running:
+
+```bash
+docker ps
+```
+
+To view the application logs:
+
+```bash
+docker logs pypython
+```
+
+To stop and remove the container:
+
+```bash
+docker stop pypython
+docker rm pypython
+```
+
+Removing the container also removes data stored only inside it.
+
+The application runs on port 8000 inside the container, which is mapped to port 8080 on the host machine.
+
+For more information about our Docker setup, see [Container Documentation](docs/container.md).
+
+### Without Docker
+
 You need Python 3.10 or newer.
 
 ```bash
@@ -29,7 +77,7 @@ The example page keeps its entries in memory: after a restart the list is empty 
 |---|---|
 | StBuerak | Backend: database, API and tests |
 | dru-pixel | Page and login |
-| THIRD-USERNAME | Documentation |
+| solana3 | Documentation |
 
 ## How we work
 
@@ -44,6 +92,7 @@ The example page keeps its entries in memory: after a restart the list is empty 
 ## Sources
 
 - 2026-11-25: course sheets "Team Project and Assessment 1" and "Assessment 1: ten steps to stage-1", used for the Git process, the board and the README sections.
+- 2026-12-09: course sheet "Team Project and Assessment 2", used for the container documentation and Docker run instructions.
 
 ## Use of AI
 
@@ -53,5 +102,8 @@ The example page keeps its entries in memory: after a restart the list is empty 
 - 2026-11-24: Claude, used to explain how to run it and to keep the backend in Python, checked by running it
 - 2026-11-25: Claude, used to adapt the backend (`app/storage.py`, `app/main.py`) and tests to our FastAPI template, to split the game into small pieces (`app/static/game/`) and to plan the issues, epics and pull requests, checked by a teammate's review of each pull request
 - 2026-11-26: Claude, used to explain the Git and GitHub steps and to draft pull request examples when needed, CHANGELOG lines, review comments and the first draft of this README, checked by doing the steps ourselves and reading the result on github.com
+- 2026-12-09: solana3, ChatGPT (OpenAI), used to explain the Dockerfile and Docker commands, checked by successfully building the Docker image and running the application in the browser.
+- 2026-12-09: solana3, ChatGPT (OpenAI), used to draft the container documentation and update the Docker instructions in the README, checked by inspecting the Dockerfile, building the image locally, pulling the published Docker Hub image and successfully running the application in the browser.
+
 
 Claude did not push, merge, review or approve anything. The branches, pull requests, reviews and merges were made by the team.
