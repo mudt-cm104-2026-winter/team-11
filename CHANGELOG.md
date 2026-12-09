@@ -14,3 +14,4 @@ Example:
 - A pixel painter turns drawing commands into pixels on a canvas (#20)
 - Pixel art for the game: colours, python skin, food sprites and font (#19)
 - The core game mechanics (snake, food, score, Classic and Teleport) are in place (#16)
+- The app can be built and run as a Docker container (#35)
