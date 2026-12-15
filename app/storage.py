@@ -50,6 +50,7 @@ def _db():
     with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as conn:
         if not _tables_ready:
             conn.execute(SCHEMA)
+            conn.commit()
             _tables_ready = True
         yield conn
 
