@@ -10,18 +10,76 @@ It is for anyone who wants a quick game with a high score list.
 
 ## How to run it
 
-You need Python 3.10 or newer.
+### Option 1: Docker Compose (recommended)
+
+You need Docker and Docker Compose installed.
+The Docker image for Stage 2 is `stbuerak/team-11:stage-2`.
+
+From the root of the repository, create your local environment file:
+
+```bash
+cp .env.example .env
+# This should only be executed during the setup to prevent accidentally overwriting .env #
+```
+
+Edit `.env` and set your PostgreSQL credentials:
+
+- `POSTGRES_USER`: database username.
+- `POSTGRES_PASSWORD`: database password.
+- `POSTGRES_DB`: database name.
+
+Never commit the `.env` file to GitHub. The `.env.example` file contains example values only.
+
+Start the application and database:
+
+```bash
+docker compose up -d --build
+```
+
+Check that both services are running:
+
+```bash
+docker compose ps
+```
+
+Open http://localhost:8080 in your browser.
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+PostgreSQL stores its data in the named volume `db-data`, so data survives when the containers are stopped and recreated.
+
+Do not use `docker compose down -v` unless you intend to delete the stored database data.
+
+If a required environment variable is missing or empty, Docker Compose reports an error. Check your `.env` file against `.env.example`.
+
+Changing the password in `.env` does not automatically change the password of an already initialized PostgreSQL database.
+
+### Option 2: Run locally with Python
+
+You need Python 3.10 or newer and access to a running PostgreSQL database.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+Set the `DATABASE_URL` environment variable to point to your PostgreSQL database.
+
+For example, when PostgreSQL is running locally on port 5432:
+
+```bash
+export DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/DATABASE"
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
+Replace the example credentials with your actual database credentials.
 
-The example page keeps its entries in memory: after a restart the list is empty again. Players and scores for the game are stored in the SQLite file `pypython.db`, which is created on the first start and is never committed to the repository.
+Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 
 ## Team
 
@@ -44,6 +102,7 @@ The example page keeps its entries in memory: after a restart the list is empty 
 ## Sources
 
 - 2026-11-25: course sheets "Team Project and Assessment 1" and "Assessment 1: ten steps to stage-1", used for the Git process, the board and the README sections.
+- 2026-12-15: course sheets "Team Project and Assessment 2", "Session 07, Lab 2: Your Team's Stack (Jigsaw)" and "Expert Sheet B", used for Docker Compose configuration, environment variables and validation requirements.
 
 ## Use of AI
 
@@ -53,5 +112,6 @@ The example page keeps its entries in memory: after a restart the list is empty 
 - 2026-11-24: Claude, used to explain how to run it and to keep the backend in Python, checked by running it
 - 2026-11-25: Claude, used to adapt the backend (`app/storage.py`, `app/main.py`) and tests to our FastAPI template, to split the game into small pieces (`app/static/game/`) and to plan the issues, epics and pull requests, checked by a teammate's review of each pull request
 - 2026-11-26: Claude, used to explain the Git and GitHub steps and to draft pull request examples when needed, CHANGELOG lines, review comments and the first draft of this README, checked by doing the steps ourselves and reading the result on github.com
+- 2026-12-15: ChatGPT (OpenAI), used to explain Docker Compose environment variables, create the environment configuration, troubleshoot YAML syntax, guide configuration and persistence testing, and draft README updates. Checked by validating the Compose configuration, testing missing credentials, running both containers and confirming that a PostgreSQL test entry survived container recreation.
 
-Claude did not push, merge, review or approve anything. The branches, pull requests, reviews and merges were made by the team.
+AI tools did not push, merge, review or approve anything. The branches, pull requests, reviews and merges were made by the team.

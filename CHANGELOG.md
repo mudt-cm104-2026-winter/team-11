@@ -13,3 +13,4 @@ git push -u origin issue-33-fix-static-links
 - The core game mechanics (snake, food, score, Classic and Teleport) are in place (#16)
 - The app can be built and run as a Docker container (#35)
 - The start page no longer fails with an error: static file links use the right argument (#34)
+- Add `.env.example` with PostgreSQL configuration placeholders and enforce required environment variables in `compose.yaml`. Verified missing-credentials detection and database persistence. (#39)
