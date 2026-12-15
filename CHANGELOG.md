@@ -4,6 +4,7 @@ changed, in one sentence (#<pull request number>) Example: - Entries can be dele
 git push -u origin issue-33-fix-static-links
 ## Unreleased
 
+- Storage moved from SQLite to PostgreSQL and compose.yaml starts the app and the database (#41)
 - README describes the project, the team and how we work (#23)
 - Players and scores are stored in a SQLite database (#13)
 - Start from the repository template
