@@ -6,11 +6,11 @@ All commands are run in the top folder of the repository.
 ## Start
 
 ```
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 docker compose up -d --build
 ```
 
-Then open http://localhost:8080. `.env` holds the database login and is never committed.
+Then open http://localhost:8080. `.env` holds the database login and is never committed. The first command copies the example only if `.env` does not exist yet, so an existing `.env` is never overwritten: a different password would no longer match the one stored in the database volume.
 `-d` runs the containers in the background.
 
 ## See what is running
