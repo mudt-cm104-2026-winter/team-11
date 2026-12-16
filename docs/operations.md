@@ -3,6 +3,14 @@
 How to run PyPython with Docker Compose and what to do when something goes wrong.
 All commands are run in the top folder of the repository.
 
+## Overview
+
+**Which services, and what are they for?** There are two. `app` is the web app (FastAPI): it shows the start page and stores and reads the data. `db` is PostgreSQL 16, the database that keeps the data.
+
+**Where does the data live, and why does it survive `down` and `up`?** The database writes its files to `/var/lib/postgresql/data` in the `db` container. That folder is the named volume `db-data`, which Docker keeps outside the container. `docker compose down` removes the containers but not the volume, so a new `db` container finds the old files. Only `docker compose down -v` deletes them.
+
+**Where does the password come from?** From the file `.env` next to `compose.yaml`. `.env` is not in Git (it is in `.gitignore`, and in `.dockerignore`, so it is not in the image either). `.env.example` shows the names with placeholders. `compose.yaml` only refers to the values, as `${POSTGRES_PASSWORD}`, and passes them to `app` and `db`.
+
 ## Start
 
 ```
