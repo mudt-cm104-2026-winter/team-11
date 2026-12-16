@@ -2,6 +2,8 @@
 
 PyPython runs as two containers that Docker Compose starts together: the app and a PostgreSQL database. This page shows the parts and how they are connected.
 
+The stack has two tiers: the app and the database. There is no proxy in front, so the `app` service publishes port 8080 itself, and the database port is not published at all.
+
 ![System diagram: browser, app container, db container, volume db-data and the .env file](architecture.png)
 
 ## The parts
