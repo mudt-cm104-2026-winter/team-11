@@ -8,6 +8,7 @@ Example: - Entries can be deleted (#7)
 
 ## Unreleased
 
+- An architecture description with a system diagram and a data model explains how the app and the database fit together (#46)
 - The changelog header is restored and every line has its pull request number (#48)
 - Storage moved from SQLite to PostgreSQL and compose.yaml starts the app and the database (#41)
 - README describes the project, the team and how we work (#23)
