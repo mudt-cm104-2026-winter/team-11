@@ -5,6 +5,7 @@ git push -u origin issue-33-fix-static-links
 ## Unreleased
 
 - An operations guide explains how to run, stop and reset the app with Docker Compose (#43)
+- Storage moved from SQLite to PostgreSQL and compose.yaml starts the app and the database (#41)
 - README describes the project, the team and how we work (#23)
 - Players and scores are stored in a SQLite database (#13)
 - Start from the repository template
@@ -13,3 +14,4 @@ git push -u origin issue-33-fix-static-links
 - The core game mechanics (snake, food, score, Classic and Teleport) are in place (#16)
 - The app can be built and run as a Docker container (#35)
 - The start page no longer fails with an error: static file links use the right argument (#34)
+- Added container documentation and Docker run instructions to the README.
