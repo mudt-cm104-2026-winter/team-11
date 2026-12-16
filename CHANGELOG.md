@@ -8,6 +8,7 @@ Example: - Entries can be deleted (#7)
 
 ## Unreleased
 
+- An operations guide explains how to run, stop and reset the app with Docker Compose (#43)
 - The changelog header is restored and every line has its pull request number (#48)
 - Storage moved from SQLite to PostgreSQL and compose.yaml starts the app and the database (#41)
 - README describes the project, the team and how we work (#23)
