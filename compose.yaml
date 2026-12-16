@@ -5,7 +5,7 @@ services:
     ports:
       - "8080:8000"
     environment:
-      DATABASE_URL: "postgresql://${POSTGRES_USER:?set it in .env, see .env.example}:${POSTGRES_PASSWORD:?set it in .env, see .env.example}@db:5432/${POSTGRES_DB:?set it in .env, see env.example}"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:?set it in .env, see .env.example}:${POSTGRES_PASSWORD:?set it in .env, see .env.example}@db:5432/${POSTGRES_DB:?set it in .env, see .env.example}"
     depends_on:
       - db
 
