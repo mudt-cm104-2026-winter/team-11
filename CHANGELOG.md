@@ -8,6 +8,7 @@ Example: - Entries can be deleted (#7)
 
 ## Unreleased
 
+- The changelog header is restored and every line has its pull request number (#48)
 - Storage moved from SQLite to PostgreSQL and compose.yaml starts the app and the database (#41)
 - README describes the project, the team and how we work (#23)
 - Players and scores are stored in a SQLite database (#13)
