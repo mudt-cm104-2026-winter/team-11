@@ -18,8 +18,7 @@ The Docker image for Stage 2 is `stbuerak/team-11:stage-2`.
 From the root of the repository, create your local environment file:
 
 ```bash
-cp .env.example .env
-# This should only be executed during the setup to prevent accidentally overwriting .env #
+[ -f .env ] || cp .env.example .env
 ```
 
 Edit `.env` and set your PostgreSQL credentials:
@@ -87,7 +86,7 @@ Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 |---|---|
 | StBuerak | Backend: database, API and tests |
 | dru-pixel | Page and login |
-| THIRD-USERNAME | Documentation |
+| solana3 | Documentation |
 
 ## How we work
 
@@ -112,6 +111,6 @@ Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 - 2026-11-24: Claude, used to explain how to run it and to keep the backend in Python, checked by running it
 - 2026-11-25: Claude, used to adapt the backend (`app/storage.py`, `app/main.py`) and tests to our FastAPI template, to split the game into small pieces (`app/static/game/`) and to plan the issues, epics and pull requests, checked by a teammate's review of each pull request
 - 2026-11-26: Claude, used to explain the Git and GitHub steps and to draft pull request examples when needed, CHANGELOG lines, review comments and the first draft of this README, checked by doing the steps ourselves and reading the result on github.com
-- 2026-12-15: ChatGPT (OpenAI), used to explain Docker Compose environment variables, create the environment configuration, troubleshoot YAML syntax, guide configuration and persistence testing, and draft README updates. Checked by validating the Compose configuration, testing missing credentials, running both containers and confirming that a PostgreSQL test entry survived container recreation.
+- 2026-12-15: dru-pixel, ChatGPT (OpenAI), used to explain Docker Compose environment variables, draft environment configuration, troubleshoot YAML syntax, guide configuration and persistence testing, and draft README updates. Checked by validating the Compose configuration, testing missing credentials, running both containers and confirming that a PostgreSQL test entry survived container recreation.
 
 AI tools did not push, merge, review or approve anything. The branches, pull requests, reviews and merges were made by the team.
